@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Mock Interviewer</title>
+    <meta
+      name="description"
+      content="A clean, focused mock interview practice app for AI Engineer roles with 5 guided questions and a full session review."
+    />
+    <meta property="og:title" content="My Mock Interviewer" />
+    <meta
+      property="og:description"
+      content="A clean, focused mock interview practice app for AI Engineer roles with 5 guided questions and a full session review."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" id="brand-link" class="brand">My Mock Interviewer</a>
+        <div class="header-meta">
+          <span class="header-role">AI Engineer</span>
+          <span class="meta-separator" aria-hidden="true">·</span>
+          <span class="header-count">5 Questions</span>
+        </div>
+        <div class="header-actions">
+          <button
+            type="button"
+            id="header-restart-btn"
+            class="btn-link"
+            hidden
+          >
+            Restart
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="page-main">
+      <!-- Screen 1: Welcome -->
+      <section
+        id="welcome-screen"
+        class="screen screen-welcome"
+        aria-labelledby="welcome-heading"
+      >
+        <div class="welcome-grid">
+          <div class="welcome-copy">
+            <p class="eyebrow">AI Engineer · Practice Session</p>
+            <h1 id="welcome-heading" class="hero-title">
+              Prepare clearly for your next AI Engineer interview.
+            </h1>
+            <p class="hero-description">
+              Answer 5 common technical and system-design questions one at a
+              time in your own words. When you finish, review every question and
+              answer together on one clean page.
+            </p>
+            <div class="welcome-facts">
+              <span>5 questions</span>
+              <span class="meta-separator" aria-hidden="true">·</span>
+              <span>No login required</span>
+              <span class="meta-separator" aria-hidden="true">·</span>
+              <span>Stays in your browser</span>
+            </div>
+            <div class="welcome-cta">
+              <button type="button" id="start-btn" class="btn btn-primary btn-lg">
+                Start
+                <svg
+                  class="btn-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <aside class="topic-overview" aria-label="Interview topics covered">
+            <div class="topic-overview-header">
+              <h2 class="topic-overview-title">What you will practice</h2>
+              <span class="topic-overview-count">5 prompts</span>
+            </div>
+            <ol id="topic-list" class="topic-list"></ol>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Screen 2: Active Question -->
+      <section
+        id="interview-screen"
+        class="screen screen-interview"
+        aria-labelledby="question-text"
+        hidden
+      >
+        <div class="interview-wrap">
+          <div class="progress-block">
+            <div class="progress-meta">
+              <span id="question-counter" class="progress-counter">
+                Question 1 of 5
+              </span>
+              <span class="meta-separator" aria-hidden="true">·</span>
+              <span id="question-topic" class="progress-topic">
+                Model Evaluation
+              </span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              id="progress-bar-wrap"
+              aria-valuemin="1"
+              aria-valuemax="5"
+              aria-valuenow="1"
+              aria-label="Interview progress"
+            >
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div id="step-indicators" class="step-indicators" aria-hidden="true"></div>
+          </div>
+
+          <article class="question-card">
+            <h1 id="question-text" class="question-title"></h1>
+            <p id="question-hint" class="question-hint"></p>
+
+            <div class="answer-field">
+              <div class="answer-header">
+                <label for="answer-input" class="answer-label">Your answer</label>
+                <div class="speak-controls">
+                  <span
+                    id="speak-timer"
+                    class="speak-timer tabular"
+                    aria-label="Speaking time"
+                    hidden
+                  >00:00</span>
+                  <button
+                    type="button"
+                    id="speak-btn"
+                    class="btn btn-secondary btn-sm speak-btn"
+                    aria-pressed="false"
+                    aria-describedby="speech-message"
+                  >
+                    <svg
+                      id="speak-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                      <line x1="12" y1="19" x2="12" y2="22"></line>
+                    </svg>
+                    <span id="speak-btn-label">Speak your answer</span>
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="answer-input"
+                class="answer-textarea"
+                rows="8"
+                placeholder="Type your answer here..."
+                aria-describedby="speech-message answer-help answer-error"
+              ></textarea>
+
+              <p id="speech-message" class="speech-message" role="status" aria-live="polite" hidden></p>
+
+              <p id="answer-error" class="answer-error" role="alert" hidden>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>Please type an answer before continuing.</span>
+              </p>
+
+              <div class="answer-footer">
+                <p id="answer-help" class="answer-stats">
+                  <span id="word-count" class="tabular">0 words</span>
+                  <span class="meta-separator" aria-hidden="true">·</span>
+                  <span class="shortcut-hint">Press Ctrl+Enter for next</span>
+                </p>
+                <button type="button" id="next-btn" class="btn btn-primary">
+                  <span id="next-btn-label">Next</span>
+                  <svg
+                    class="btn-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Screen 3: Summary / Review -->
+      <section
+        id="summary-screen"
+        class="screen screen-summary"
+        aria-labelledby="summary-heading"
+        hidden
+      >
+        <div class="summary-wrap">
+          <div class="summary-header">
+            <div>
+              <p class="eyebrow">Session Complete</p>
+              <h1 id="summary-heading" class="summary-title">
+                Your Questions &amp; Answers
+              </h1>
+              <p class="summary-subtitle">
+                AI Engineer
+                <span class="meta-separator" aria-hidden="true">·</span>
+                <span class="tabular">5 of 5 answered</span>
+                <span class="meta-separator" aria-hidden="true">·</span>
+                <span id="total-words" class="tabular">0 words total</span>
+              </p>
+            </div>
+            <div class="summary-actions">
+              <button type="button" id="copy-btn" class="btn btn-secondary">
+                <span id="copy-btn-label">Copy all</span>
+              </button>
+              <button type="button" id="restart-btn" class="btn btn-primary">
+                Restart
+              </button>
+            </div>
+          </div>
+
+          <div id="review-list" class="review-sheet"></div>
+
+          <div class="summary-bottom">
+            <p class="summary-note">
+              Restarting clears all answers from this session and returns to the
+              welcome screen.
+            </p>
+            <button
+              type="button"
+              id="restart-bottom-btn"
+              class="btn btn-primary"
+            >
+              Restart
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>My Mock Interviewer</span>
+        <span class="meta-separator" aria-hidden="true">·</span>
+        <span>AI Engineer Practice</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

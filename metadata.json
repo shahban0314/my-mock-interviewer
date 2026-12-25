@@ -1,0 +1,6 @@
+{
+  "name": "My Mock Interviewer",
+  "description": "A clean, focused mock interview practice app for AI Engineer roles with 5 guided questions and a full session review.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
